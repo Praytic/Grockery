@@ -1,0 +1,10 @@
+import * as pulumi from "@pulumi/pulumi";
+import * as gcp from "@pulumi/gcp";
+export declare const functionUrl: pulumi.Output<string>;
+export declare const instructionsSecretName: pulumi.Output<string>;
+export declare const bucketName: pulumi.Output<string>;
+export declare const websiteUrl: string;
+export declare const apiUrl: string;
+export declare const loadBalancerIp: pulumi.Output<string>;
+export declare const sslCertificateStatus: pulumi.Output<gcp.types.output.compute.ManagedSslCertificateManaged | undefined>;
+export declare const backendBucketName: pulumi.Output<string>;

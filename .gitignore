@@ -1,0 +1,27 @@
+# Secrets
+cloud-function/instructions.md
+
+# AI/LLM Instructions and Configuration
+.history/
+llm-config/
+
+# Node modules
+node_modules/
+
+# Environment variables
+.env
+.env.local
+
+# IDE files
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Pulumi
+Pulumi.*.yaml

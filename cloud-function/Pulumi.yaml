@@ -1,0 +1,10 @@
+name: grockery
+runtime: nodejs
+description: Grockery - AI-powered receipt processing Cloud Function with Anthropic API integration
+template:
+  config:
+    gcp:project:
+      description: The Google Cloud project to deploy into
+    gcp:region:
+      description: The Google Cloud region to deploy into
+      default: us-central1
