@@ -1,9 +1,10 @@
 # Secrets
-cloud-function/instructions.md
+claude-project/
 
 # AI/LLM Instructions and Configuration
 .history/
 llm-config/
+.roo/
 
 # Node modules
 node_modules/
