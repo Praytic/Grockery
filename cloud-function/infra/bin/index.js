@@ -1,0 +1,28 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.oauthClientName = exports.oauthClientId = exports.backendBucketName = exports.sslCertificateStatus = exports.loadBalancerIp = exports.apiUrl = exports.websiteUrl = exports.bucketName = exports.instructionsSecretName = exports.functionUrl = void 0;
+// Import all modules to ensure resources are created
+require("./config");
+require("./storage");
+require("./secrets");
+require("./serviceAccount");
+require("./oauth");
+require("./cloudFunction");
+require("./website");
+require("./loadBalancer");
+const config_1 = require("./config");
+const storage_1 = require("./storage");
+const secrets_1 = require("./secrets");
+const cloudFunction_1 = require("./cloudFunction");
+const loadBalancer_1 = require("./loadBalancer");
+const oauth_1 = require("./oauth");
+exports.functionUrl = cloudFunction_1.cloudFunction.url;
+exports.instructionsSecretName = secrets_1.instructionsSecret.name;
+exports.bucketName = storage_1.bucket.name;
+exports.websiteUrl = `https://${config_1.websiteDomain}`;
+exports.apiUrl = `https://${config_1.websiteDomain}/api`;
+exports.loadBalancerIp = loadBalancer_1.httpsForwardingRule.ipAddress;
+exports.sslCertificateStatus = loadBalancer_1.sslCertificate.managed;
+exports.backendBucketName = loadBalancer_1.backendBucket.name;
+exports.oauthClientId = oauth_1.oauthClient.clientId;
+exports.oauthClientName = oauth_1.oauthClient.name;
