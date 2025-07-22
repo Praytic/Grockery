@@ -1,0 +1,621 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #faf8f5; /* Ivory white */
+    color: #2d2d2d; /* Not truly black */
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   HEADER SECTION
+   ========================================== */
+
+.header {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #faf8f5;
+    border-bottom: 2px solid #2d2d2d;
+    animation: fadeInDown 1s ease-out;
+}
+
+.header h1 {
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: #2d2d2d;
+    margin-bottom: 1.5rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.header p {
+    font-size: 1.3rem;
+    color: #555;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-weight: 300;
+}
+
+/* ==========================================
+   MAIN CONTAINER
+   ========================================== */
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    perspective: 1200px;
+}
+
+/* ==========================================
+   MAIN CARD
+   ========================================== */
+.auth-card {
+    position: relative;
+    border-radius: 12px;
+    background: #faf8f5;
+    border: 2px solid #2d2d2d;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+    animation: fadeInUp 0.8s ease-out;
+    animation-delay: 0.2s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+.auth-card:hover {
+    transform: translateY(-8px) translateX(-4px);
+}
+
+.auth-card::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: -8px;
+    bottom: -8px;
+    background: #2d2d2d;
+    border-radius: 12px;
+    z-index: -1;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.auth-card:hover::after {
+    opacity: 1;
+}
+
+.auth-card .card-content {
+    text-align: center;
+}
+
+.auth-card h2 {
+    color: #2d2d2d;
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: #f5f2ed;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    border: 2px solid #2d2d2d;
+}
+
+.user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid #2d2d2d;
+}
+
+.user-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.user-details span:first-child {
+    font-weight: 600;
+    color: #2d2d2d;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.user-details span:last-child {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.sign-out-btn {
+    background: #faf8f5;
+    border: 2px solid #2d2d2d;
+    color: #2d2d2d;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.sign-out-btn:hover {
+    background: #2d2d2d;
+    color: #faf8f5;
+    transform: translateY(-1px);
+}
+
+
+.auth-card p {
+    color: #555;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+
+.main-card {
+    position: relative;
+    border-radius: 12px;
+    background: #faf8f5;
+    border: 2px solid #2d2d2d;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+    animation: fadeInUp 0.8s ease-out;
+    animation-delay: 0.2s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+.main-card:hover {
+    transform: translateY(-8px) translateX(-4px);
+}
+
+/* ==========================================
+   THICK SHADOW EFFECT ON HOVER
+   ========================================== */
+
+.main-card::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: -8px;
+    bottom: -8px;
+    background: #2d2d2d;
+    border-radius: 12px;
+    z-index: -1;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.main-card:hover::after {
+    opacity: 1;
+}
+
+/* ==========================================
+   CARD CONTENT
+   ========================================== */
+
+.card-content {
+    position: relative;
+    z-index: 2;
+    padding: 3rem;
+    background: #faf8f5;
+    transition: all 0.6s ease;
+}
+
+/* ==========================================
+   FORM ELEMENTS
+   ========================================== */
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+.label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+    color: #2d2d2d;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.input {
+    width: 100%;
+    padding: 1.2rem;
+    border: 2px solid #2d2d2d;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #faf8f5;
+    color: #2d2d2d;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #2d2d2d;
+    border-width: 3px;
+    transform: translateY(-1px);
+}
+
+.help-text {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+.help-text a {
+    color: #2d2d2d;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.help-text a:hover {
+    color: #555;
+}
+
+/* ==========================================
+   FILE INPUT
+   ========================================== */
+
+.file-input {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.file-input input[type=file] {
+    position: absolute;
+    left: -9999px;
+}
+
+.file-input-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem;
+    border: 2px dashed #2d2d2d;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #faf8f5;
+    color: #2d2d2d;
+    font-weight: 500;
+    text-align: center;
+}
+
+.file-input-label:hover {
+    border-style: solid;
+    transform: translateY(-2px);
+    border-width: 2px;
+}
+
+.file-input-label.has-file {
+    border-style: solid;
+    border-color: #2d2d2d;
+    background: #faf8f5;
+    color: #2d2d2d;
+}
+
+.upload-icon {
+    margin-right: 0.5rem;
+    font-size: 1.5rem;
+}
+
+/* ==========================================
+   BUTTON
+   ========================================== */
+
+.button {
+    background: #2d2d2d;
+    color: #faf8f5;
+    border: 2px solid #2d2d2d;
+    padding: 1.2rem 2.5rem;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.button:hover {
+    background: #faf8f5;
+    color: #2d2d2d;
+    transform: translateY(-2px);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.button:disabled:hover {
+    background: #2d2d2d;
+    color: #faf8f5;
+}
+
+/* ==========================================
+   LOADING STATE
+   ========================================== */
+
+.loading {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.loading.active {
+    display: flex;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* ==========================================
+   STATUS MESSAGES
+   ========================================== */
+
+.status {
+    margin-top: 1.5rem;
+    padding: 1.2rem;
+    border-radius: 12px;
+    font-weight: 500;
+    display: none;
+    border: 2px solid;
+}
+
+.status.success {
+    background: #faf8f5;
+    color: #2d2d2d;
+    border-color: #2d2d2d;
+}
+
+.status.error {
+    background: #faf8f5;
+    color: #d63031;
+    border-color: #d63031;
+}
+
+/* ==========================================
+   FEATURES SECTION
+   ========================================== */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 2px solid #2d2d2d;
+}
+
+.feature {
+    text-align: center;
+    padding: 1.5rem;
+    border: 2px solid #2d2d2d;
+    border-radius: 12px;
+    background: #faf8f5;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.feature:hover {
+    transform: translateY(-4px) translateX(-2px);
+}
+
+.feature::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: -4px;
+    bottom: -4px;
+    background: #2d2d2d;
+    border-radius: 12px;
+    z-index: -1;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.feature:hover::after {
+    opacity: 1;
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.feature-title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #2d2d2d;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.feature-description {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { 
+        transform: translateX(0); 
+    }
+    25% { 
+        transform: translateX(-8px); 
+    }
+    75% { 
+        transform: translateX(8px); 
+    }
+}
+
+.shake {
+    animation: shake 0.6s ease-in-out;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+    }
+    
+    .header p {
+        font-size: 1.1rem;
+    }
+    
+    .container {
+        padding: 3rem 1rem;
+    }
+    
+    .card-content {
+        padding: 2rem;
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .feature-icon {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 3rem 1rem;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .container {
+        padding: 2rem 1rem;
+    }
+
+    .main-card:hover {
+        transform: translateY(-4px) translateX(-2px);
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY & FOCUS STATES
+   ========================================== */
+
+.main-card:focus {
+    outline: 3px solid #2d2d2d;
+    outline-offset: 2px;
+}
+
+.button:focus {
+    outline: 3px solid #2d2d2d;
+    outline-offset: 2px;
+}
+
+.input:focus {
+    outline: none;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    .main-card {
+        animation: none;
+        opacity: 1;
+    }
+    
+    .main-card:hover {
+        transform: translateY(-4px);
+    }
+    
+    .header {
+        animation: none;
+    }
+
+    .feature:hover {
+        transform: translateY(-2px);
+    }
+}

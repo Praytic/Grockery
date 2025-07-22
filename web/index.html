@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grockery - AI Receipt Processing</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="header">
+        <h1>Grockery</h1>
+        <p>Automate your grocery tracking with AI-powered receipt analysis and seamless Google Sheets integration</p>
+    </div>
+
+    <div class="container">
+        <div class="auth-card" id="auth-card">
+            <div class="card-content">
+                <h2>Sign in with Google</h2>
+                <p>Sign in to automatically create and manage your grocery tracking spreadsheet</p>
+                <div id="g_id_onload"
+                     data-client_id="OAUTH_CLIENT_ID_PLACEHOLDER"
+                     data-context="signin"
+                     data-ux_mode="popup"
+                     data-callback="handleCredentialResponse"
+                     data-auto_prompt="false">
+                </div>
+                <div class="g_id_signin"
+                     data-type="standard"
+                     data-shape="rectangular"
+                     data-theme="outline"
+                     data-text="signin_with"
+                     data-size="large"
+                     data-logo_alignment="left">
+                </div>
+            </div>
+        </div>
+
+        <div class="main-card" id="main-card" style="display: none;">
+            <div class="card-content">
+                <div class="user-info" id="user-info">
+                    <img id="user-avatar" src="" alt="User Avatar" class="user-avatar">
+                    <div class="user-details">
+                        <span id="user-name"></span>
+                        <span id="user-email"></span>
+                    </div>
+                    <button id="sign-out-btn" class="sign-out-btn">Sign Out</button>
+                </div>
+
+                <form id="receipt-form">
+                    <div class="form-group">
+                        <label class="label">Receipt Image</label>
+                        <div class="file-input">
+                            <input type="file" id="receipt-image" accept="image/*" required>
+                            <label for="receipt-image" class="file-input-label" id="file-label">
+                                <span class="upload-icon">📸</span>
+                                <span>Click to upload receipt image or drag & drop</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="anthropic-key-group">
+                        <label for="anthropic-key" class="label">Anthropic API Key</label>
+                        <input
+                            type="password"
+                            id="anthropic-key"
+                            class="input"
+                            placeholder="sk-ant-api03-..."
+                        >
+                        <small class="help-text">Enter your API key once to save it securely. Get one at <a href="https://console.anthropic.com/" target="_blank">console.anthropic.com</a></small>
+                    </div>
+
+                    <button type="submit" class="button" id="submit-btn">
+                        <span id="button-text">Process with Grockery</span>
+                        <div class="loading" id="loading">
+                            <div class="spinner"></div>
+                            <span>Processing...</span>
+                        </div>
+                    </button>
+
+                    <div class="status" id="status"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
