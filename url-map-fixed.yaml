@@ -1,0 +1,19 @@
+creationTimestamp: '2025-07-15T15:42:12.378-07:00'
+defaultService: https://www.googleapis.com/compute/v1/projects/praytic-global/global/backendBuckets/grockery-backend
+description: URL map for grockery website and API
+fingerprint: QMPpUsqcWoA=
+hostRules:
+- hosts:
+  - grockery.praytic.com
+  pathMatcher: api-matcher
+id: 3234065765130528683
+kind: compute#urlMap
+name: grockery-url-map
+pathMatchers:
+- defaultService: https://www.googleapis.com/compute/v1/projects/praytic-global/global/backendBuckets/grockery-backend
+  name: api-matcher
+  pathRules:
+  - paths:
+    - /api/*
+    service: https://www.googleapis.com/compute/v1/projects/praytic-global/global/backendServices/grockery-function-backend
+selfLink: https://www.googleapis.com/compute/v1/projects/praytic-global/global/urlMaps/grockery-url-map
