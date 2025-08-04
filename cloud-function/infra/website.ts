@@ -16,7 +16,7 @@ export const websiteBucket = new gcp.storage.Bucket("grockery-website", {
 });
 
 const processedIndexHtml = pulumi.all([oauthClient.clientId]).apply(([clientId]) => {
-    const htmlPath = path.resolve(__dirname, "../../web/index.html");
+    const htmlPath = path.resolve(__dirname, "../../../web/index.html");
     const htmlContent = fs.readFileSync(htmlPath, "utf8");
     const processedContent = htmlContent.replace(/OAUTH_CLIENT_ID_PLACEHOLDER/g, clientId);
     return processedContent;
