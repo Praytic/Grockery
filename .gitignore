@@ -5,6 +5,8 @@ claude-project/
 .history/
 llm-config/
 .roo/
+.memory
+.context
 
 # Node modules
 node_modules/
