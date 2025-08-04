@@ -1,10 +1,11 @@
 export declare const backendBucket: import("@pulumi/gcp/compute/backendBucket").BackendBucket;
 export declare const functionNeg: import("@pulumi/gcp/compute/regionNetworkEndpointGroup").RegionNetworkEndpointGroup;
-export declare const functionBackendService: import("@pulumi/gcp/compute/backendService").BackendService;
+export declare const functionBackend: import("@pulumi/gcp/compute/backendService").BackendService;
 export declare const sslCertificate: import("@pulumi/gcp/compute/managedSslCertificate").ManagedSslCertificate;
 export declare const urlMap: import("@pulumi/gcp/compute/urlmap").URLMap;
-export declare const httpsProxy: import("@pulumi/gcp/compute/targetHttpsProxy").TargetHttpsProxy;
-export declare const httpsForwardingRule: import("@pulumi/gcp/compute/globalForwardingRule").GlobalForwardingRule;
 export declare const httpUrlMap: import("@pulumi/gcp/compute/urlmap").URLMap;
+export declare const httpsProxy: import("@pulumi/gcp/compute/targetHttpsProxy").TargetHttpsProxy;
 export declare const httpProxy: import("@pulumi/gcp/compute/targetHttpProxy").TargetHttpProxy;
+export declare const globalAddress: import("@pulumi/gcp/compute/globalAddress").GlobalAddress;
+export declare const httpsForwardingRule: import("@pulumi/gcp/compute/globalForwardingRule").GlobalForwardingRule;
 export declare const httpForwardingRule: import("@pulumi/gcp/compute/globalForwardingRule").GlobalForwardingRule;

@@ -4,6 +4,9 @@ exports.websiteBucketIam = exports.stylesCss = exports.scriptJs = exports.indexH
 const pulumi = require("@pulumi/pulumi");
 const gcp = require("@pulumi/gcp");
 const config_1 = require("./config");
+const oauth_1 = require("./oauth");
+const fs = require("fs");
+const path = require("path");
 exports.websiteBucket = new gcp.storage.Bucket("grockery-website", {
     name: config_1.websiteDomain,
     location: "US",
@@ -13,10 +16,16 @@ exports.websiteBucket = new gcp.storage.Bucket("grockery-website", {
     },
     uniformBucketLevelAccess: true,
 });
+const processedIndexHtml = pulumi.all([oauth_1.oauthClient.clientId]).apply(([clientId]) => {
+    const htmlPath = path.resolve(__dirname, "../../../web/index.html");
+    const htmlContent = fs.readFileSync(htmlPath, "utf8");
+    const processedContent = htmlContent.replace(/OAUTH_CLIENT_ID_PLACEHOLDER/g, clientId);
+    return processedContent;
+});
 exports.indexHtml = new gcp.storage.BucketObject("index-html", {
     bucket: exports.websiteBucket.name,
     name: "index.html",
-    source: new pulumi.asset.FileAsset("../../web/index.html"),
+    source: processedIndexHtml.apply(content => new pulumi.asset.StringAsset(content)),
     contentType: "text/html",
 });
 exports.scriptJs = new gcp.storage.BucketObject("script-js", {

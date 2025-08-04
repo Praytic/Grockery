@@ -1,4 +1,3 @@
-import "./config";
 import "./storage";
 import "./secrets";
 import "./serviceAccount";
@@ -12,7 +11,6 @@ export declare const bucketName: import("@pulumi/pulumi").Output<string>;
 export declare const websiteUrl: string;
 export declare const apiUrl: string;
 export declare const loadBalancerIp: import("@pulumi/pulumi").Output<string>;
-export declare const sslCertificateStatus: import("@pulumi/pulumi").Output<import("@pulumi/gcp/types/output").compute.ManagedSslCertificateManaged | undefined>;
-export declare const backendBucketName: import("@pulumi/pulumi").Output<string>;
+export declare const publicAccessControl = "managed-by-website-bucket-iam";
 export declare const oauthClientId: import("@pulumi/pulumi").Output<string>;
 export declare const oauthClientName: import("@pulumi/pulumi").Output<string>;
